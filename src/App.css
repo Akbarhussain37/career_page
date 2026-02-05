@@ -1,0 +1,22 @@
+.app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.app main {
+    flex: 1;
+}
+
+/* Smooth section transitions */
+section {
+    scroll-margin-top: 80px;
+}
+
+/* Global gradient text utility */
+.gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}

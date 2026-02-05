@@ -1,0 +1,126 @@
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: var(--radius-xl);
+    padding: var(--space-sm);
+    box-shadow: var(--shadow-lg);
+    transition: all var(--transition-base);
+}
+
+.search-bar:focus-within {
+    border-color: rgba(124, 58, 237, 0.5);
+    box-shadow: var(--shadow-lg), 0 0 30px rgba(124, 58, 237, 0.15);
+}
+
+.search-field {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: var(--space-sm) var(--space-md);
+    min-width: 0;
+}
+
+.search-icon {
+    color: var(--color-text-muted);
+    margin-right: var(--space-sm);
+    flex-shrink: 0;
+}
+
+.search-input,
+.search-select {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--color-text-primary);
+    font-size: var(--font-size-base);
+    outline: none;
+    min-width: 0;
+}
+
+.search-input::placeholder {
+    color: var(--color-text-muted);
+}
+
+.search-select {
+    cursor: pointer;
+    appearance: none;
+    padding-right: var(--space-md);
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(0,0,0,0.4)' stroke-width='2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0 center;
+}
+
+.search-select option {
+    background: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+}
+
+.search-divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+}
+
+.search-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-xl);
+    background: var(--gradient-primary);
+    color: #ffffff;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-semibold);
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    white-space: nowrap;
+}
+
+.search-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 30px rgba(124, 58, 237, 0.4);
+}
+
+.search-btn svg {
+    flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .search-bar {
+        flex-wrap: wrap;
+        padding: var(--space-md);
+        border-radius: var(--radius-lg);
+    }
+
+    .search-field {
+        flex: 1 1 45%;
+        min-width: 200px;
+    }
+
+    .search-divider {
+        display: none;
+    }
+
+    .search-btn {
+        flex: 1 1 100%;
+        margin-top: var(--space-sm);
+        justify-content: center;
+    }
+}
+
+@media (max-width: 640px) {
+    .search-field {
+        flex: 1 1 100%;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        padding: var(--space-md);
+    }
+
+    .search-field:last-of-type {
+        border-bottom: none;
+    }
+}
